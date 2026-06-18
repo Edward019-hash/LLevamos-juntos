@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Corazón - Edward-Night 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+  body {
+    background: radial-gradient(circle at center, #1a0a2a 0%, #2a1a3a 50%, #1a0a2a 100%);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Pacifico', cursive;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  /* Estrellas de fondo */
+  body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(255, 215, 0, 0.2) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  
+  .heart-container {
+    position: relative;
+    width: 450px;
+    height: 400px;
+  }
+  
+  .heart {
+    position: absolute;
+    font-size: 36px;
+    color: #ff6b9d;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px #ff6b9d);
+  }
+  
+  .heart.show {
+    opacity: 1;
+  }
+  
+  .center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    color: #ffd700;
+    font-size: 33px;
+    text-align: center;
+    user-select: none;
+    text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493;
+    white-space: nowrap;
+    line-height: 1.3;
+    z-index: 10;
+    background: rgba(26, 10, 42, 0.8);
+    padding: 15px 35px;
+    border-radius: 25px;
+    max-width: 350px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 107, 157, 0.5);
+  }
+  
+  .date-line {
+    font-size: 26px;
+    margin-top: 8px;
+    color: #ffb347;
+    white-space: normal;
+  }
+  
+  .time-line {
+    font-size: 26px;
+    margin-top: 18px;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+    white-space: nowrap;
+    font-family: monospace;
+  }
+  
+  /* Créditos */
+  .credits {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 215, 215, 0.7);
+    font-family: 'Pacifico', cursive;
+    font-size: 12px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 6px 18px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+    letter-spacing: 1px;
+    pointer-events: none;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 107, 157, 0.4);
+  }
+  
+  .credits span {
+    color: #ff6b9d;
+    font-weight: bold;
+  }
+  
+  @media (max-width: 600px) {
+    .center-text {
+      font-size: 22px;
+      padding: 10px 20px;
+      white-space: normal;
+      width: 80%;
+    }
+    .date-line {
+      font-size: 18px;
+    }
+    .time-line {
+      font-size: 18px;
+      white-space: normal;
+    }
+    .heart-container {
+      transform: scale(0.8);
+    }
+    .credits {
+      font-size: 9px;
+      white-space: nowrap;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="heart-container" aria-label="Corazón formado por corazones pequeños con texto en medio">
+  <div class="center-text" aria-hidden="true">
+      💖 Llevamos 💖<br />
+      juntos<br />
+      <span class="date-line">💕 desde el 20/01/25 💕</span>
+      <div class="time-line" id="time-counter" aria-live="polite" aria-atomic="true">
+        ⏰ Tiempo juntos: 0 : 00 : 00 : 00 ⏰
+      </div>
+  </div>
+</div>
+
+<!-- Créditos -->
+<div class="credits">
+  ✨ hecho con amor por <span>Edward-Night</span> 💖
+</div>
+
+<script>
+  const container = document.querySelector('.heart-container');
+  const numHearts = 50;
+  const hearts = [];
+  const centerX = 225;
+  const centerY = 250;
+  const scale = 15;
+
+  function createHeart(x, y) {
+    const span = document.createElement('span');
+    span.className = 'heart';
+    span.style.left = `${x}px`;
+    span.style.top = `${y}px`;
+    span.innerText = '❤️';
+    container.appendChild(span);
+    return span;
+  }
+
+  for (let i = 0; i < numHearts; i++) {
+    let t = (i / numHearts) * 2 * Math.PI;
+    let x = 16 * Math.pow(Math.sin(t), 3);
+    let y =
+      13 * Math.cos(t) -
+      5 * Math.cos(2 * t) -
+      2 * Math.cos(3 * t) -
+      Math.cos(4 * t);
+    let px = centerX + x * scale - 18;
+    let py = centerY - y * scale - 18;
+    hearts.push(createHeart(px, py));
+  }
+
+  let currentIndex = 0;
+  function showNextHeart() {
+    if (currentIndex < hearts.length) {
+      hearts[currentIndex].classList.add('show');
+      currentIndex++;
+      setTimeout(showNextHeart, 100);
+    }
+  }
+
+  function calculateTimeDiff() {
+    const startDate = new Date(2025, 0, 20);
+    const now = new Date();
+    let diffMs = now - startDate;
+    if (diffMs < 0) diffMs = 0;
+
+    const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    diffMs -= days * 1000 * 60 * 60 * 24;
+    const hours = Math.floor(diffMs / (1000 * 60 * 60));
+    diffMs -= hours * 1000 * 60 * 60;
+    const mins = Math.floor(diffMs / (1000 * 60));
+    diffMs -= mins * 1000 * 60;
+    const secs = Math.floor(diffMs / 1000);
+
+    return { days, hours, mins, secs };
+  }
+
+  function pad(n) {
+    return n.toString().padStart(2, '0');
+  }
+
+  function updateTimeCounter() {
+    const counter = document.getElementById('time-counter');
+    const { days, hours, mins, secs } = calculateTimeDiff();
+    counter.textContent = `⏰ Tiempo juntos: ${days} : ${pad(hours)} : ${pad(mins)} : ${pad(secs)} ⏰`;
+  }
+
+  window.onload = () => {
+    showNextHeart();
+    updateTimeCounter();
+    setInterval(updateTimeCounter, 1000);
+  };
+  
+  console.log("%c✨ Corazón de amor - Edward-Night ✨", "color: #ff6b9d; font-size: 14px; font-family: monospace;");
+</script>
+</body>
+</html>
